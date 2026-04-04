@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Vector3 } from 'three'
 import { easing } from 'maath'
@@ -58,9 +58,20 @@ interface CameraRigProps {
 export function CameraRig({ scrollRef, mouseRef }: CameraRigProps) {
   // Smooth look-at target (separate from camera.position which damp3 handles)
   const lookAt = useRef(new Vector3(0, 0, 0))
+  const vhRef = useRef(window.innerHeight)
+  const isMobileRef = useRef(window.innerWidth < MOBILE_BREAKPOINT)
+
+  useEffect(() => {
+    const onResize = () => {
+      vhRef.current = window.innerHeight
+      isMobileRef.current = window.innerWidth < MOBILE_BREAKPOINT
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useFrame((state, delta) => {
-    const vh = window.innerHeight
+    const vh = vhRef.current
     const t1 = scrollProgress(scrollRef.current, 1, 1, vh)
     // t3: 0→1 while skills zone transitions in (1 viewport)
     const t3 = scrollProgress(scrollRef.current, 2 + CARD_COUNT + GALLERY_BUFFER_VP, 1, vh)
@@ -88,7 +99,7 @@ export function CameraRig({ scrollRef, mouseRef }: CameraRigProps) {
     const t4 = scrollProgress(scrollRef.current, CONTACTS_START_VP, 1, vh)
 
     // ── Mobile zoom-out: pull camera back on zones 3 & 4 ──────────────────
-    const zoomOut = window.innerWidth < MOBILE_BREAKPOINT ? MOBILE_ZOOM_FACTOR : 1.0
+    const zoomOut = isMobileRef.current ? MOBILE_ZOOM_FACTOR : 1.0
     const zoomedTourPos: [number, number, number] = [tourPos[0], tourPos[1], tourPos[2] * zoomOut]
 
     // ── Blend gallery → tour as t3 rises ──────────────────────────────────

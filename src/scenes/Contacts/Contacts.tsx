@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { CONTACTS, CONTACTS_X } from '../../data/contacts'
@@ -37,15 +37,22 @@ function slotOffsets(small: boolean): [number, number, number][] {
 }
 
 export function Contacts({ scrollRef }: ContactsProps) {
-  const groupRef = useRef<Group>(null)
-  const slotRefs = useRef<(Group | null)[]>([null, null, null, null, null])
+  const groupRef  = useRef<Group>(null)
+  const slotRefs  = useRef<(Group | null)[]>([null, null, null, null, null])
+  const offsetsRef = useRef(slotOffsets(window.innerWidth < SMALL_BP))
   const { fadeRef } = useContactsScroll(scrollRef)
+
+  useEffect(() => {
+    const onResize = () => { offsetsRef.current = slotOffsets(window.innerWidth < SMALL_BP) }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useFrame(() => {
     if (!groupRef.current) return
     groupRef.current.visible = fadeRef.current > 0
 
-    const offsets = slotOffsets(window.innerWidth < SMALL_BP)
+    const offsets = offsetsRef.current
     slotRefs.current.forEach((ref, i) => {
       if (!ref) return
       ref.position.x = offsets[i][0]

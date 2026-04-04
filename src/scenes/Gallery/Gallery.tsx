@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { CARDS, STREAM_BLOBS, CARD_COUNT } from '../../data/cards'
@@ -14,10 +14,17 @@ interface GalleryProps {
 export function Gallery({ scrollRef }: GalleryProps) {
   const groupRef = useRef<Group>(null)
   const streamRef = useRef<Group>(null)
+  const vhRef = useRef(window.innerHeight)
+
+  useEffect(() => {
+    const onResize = () => { vhRef.current = window.innerHeight }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useFrame(() => {
     if (!groupRef.current || !streamRef.current) return
-    const vh = window.innerHeight
+    const vh = vhRef.current
     const t1 = scrollProgress(scrollRef.current, 1, 1, vh)
     const t2 = scrollProgress(scrollRef.current, 2, CARD_COUNT, vh)
     // Skills transition progress — gallery exits as this rises (no buffer: intentionally starts before skills appear)

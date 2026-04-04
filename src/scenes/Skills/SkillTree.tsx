@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useMemo } from 'react'
+import { useRef, useMemo, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { Html } from '@react-three/drei'
@@ -17,13 +17,21 @@ interface SkillTreeProps {
 const GALLERY_VIEWPORTS = 2 + CARD_COUNT + GALLERY_BUFFER_VP
 
 export function SkillTree({ scrollRef }: SkillTreeProps) {
-  const groupRef  = useRef<Group>(null)
-  const fadeRef   = useRef(0)
-  const titleRefs = useRef<(HTMLSpanElement | null)[]>([])
+  const groupRef    = useRef<Group>(null)
+  const fadeRef     = useRef(0)
+  const titleRefs   = useRef<(HTMLSpanElement | null)[]>([])
+  const vhRef       = useRef(window.innerHeight)
+  const lastOpacity = useRef(-1)
+
+  useEffect(() => {
+    const onResize = () => { vhRef.current = window.innerHeight }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
 
   useFrame(() => {
     if (!groupRef.current) return
-    const vh = window.innerHeight
+    const vh = vhRef.current
     const t3 = scrollProgress(scrollRef.current, GALLERY_VIEWPORTS, 1, vh)
 
     const slideProgress = Math.min(Math.max((t3 - 0.3) / 0.7, 0), 1)
@@ -31,7 +39,10 @@ export function SkillTree({ scrollRef }: SkillTreeProps) {
     groupRef.current.visible = slideProgress > 0
     groupRef.current.position.y = (1 - slideProgress) * -8
 
-    titleRefs.current.forEach(el => { if (el) el.style.opacity = String(slideProgress) })
+    if (slideProgress !== lastOpacity.current) {
+      lastOpacity.current = slideProgress
+      titleRefs.current.forEach(el => { if (el) el.style.opacity = String(slideProgress) })
+    }
   })
 
   const nodeById = useMemo(

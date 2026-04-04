@@ -62,6 +62,7 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
   const mode = useRef<'landing' | 'gallery' | 'skills'>('landing')
   const baseRotation = useRef({ x: 0, y: 0 })
   const _screenPos = useMemo(() => new Vector3(), [])
+  const vhRef = useRef(window.innerHeight)
 
   function giveImpulse() {
     if (mode.current !== 'landing') return
@@ -114,11 +115,14 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
       if (mode.current === 'landing') scheduleImpulse()
     }
 
+    const onResize = () => { vhRef.current = window.innerHeight }
     window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerup', onPointerUp)
+    window.addEventListener('resize', onResize)
     return () => {
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', onPointerUp)
+      window.removeEventListener('resize', onResize)
       if (inactivityTimer.current) clearTimeout(inactivityTimer.current)
       stopSkillsCycle()
     }
@@ -127,7 +131,7 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
   useFrame((state, delta) => {
     if (!wrapperRef.current) return
 
-    const vh = window.innerHeight
+    const vh = vhRef.current
     const t1 = scrollProgress(scrollRef.current, 1, 1, vh)
     const t3 = scrollProgress(scrollRef.current, 2 + CARD_COUNT + GALLERY_BUFFER_VP, 1, vh)
 

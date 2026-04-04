@@ -32,7 +32,7 @@ export function StreamBlob({ offset, size, speed }: StreamBlobProps) {
 
   return (
     <mesh ref={meshRef}>
-      <sphereGeometry args={[size, 20, 20]} />
+      <sphereGeometry args={[size, 8, 8]} />
       <meshStandardMaterial color="#2a2840" roughness={0.55} metalness={0.1} />
     </mesh>
   )

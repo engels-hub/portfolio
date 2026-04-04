@@ -40,7 +40,7 @@ export function Card({ index, color, content }: CardProps) {
       >
         <MeshTransmissionMaterial
           color={color}
-          roughness={0.4}
+          roughness={0.3}
           thickness={0.5}
           ior={1.45}
           clearcoat={1}
@@ -48,6 +48,9 @@ export function Card({ index, color, content }: CardProps) {
           transmission={1}
           opacity={0.92}
           transparent
+          samples={2}
+          resolution={256}
+          anisotropicBlur={0.6}
         />
       </RoundedBox>
 
