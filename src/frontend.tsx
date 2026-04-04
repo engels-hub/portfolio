@@ -22,5 +22,10 @@ if (import.meta.hot) {
   root.render(app);
 } else {
   // The hot module reloading API is not available in production.
+  const _warn = console.warn.bind(console);
+  console.warn = (...args) => {
+    if (typeof args[0] === 'string' && args[0].startsWith('THREE.')) return;
+    _warn(...args);
+  };
   createRoot(elem).render(app);
 }

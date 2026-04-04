@@ -24,6 +24,23 @@
   font-style: italic;
 }
 
+@keyframes blob-btn-morph {
+  0%   { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; }
+  25%  { border-radius: 40% 60% 54% 46% / 48% 62% 38% 52%; }
+  50%  { border-radius: 54% 46% 38% 62% / 56% 40% 60% 44%; }
+  75%  { border-radius: 46% 54% 62% 38% / 44% 56% 44% 56%; }
+  100% { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; }
+}
+
+@keyframes zone-nav-float {
+  0%, 100% { margin-top: 0; }
+  50%       { margin-top: -6px; }
+}
+
+.zone-nav-float {
+  animation: zone-nav-float 6s ease-in-out infinite;
+}
+
 .app{
   width: 100%;
 

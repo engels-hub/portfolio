@@ -1,5 +1,6 @@
 "use client";
 import { Scene } from './components/Scene'
+import { ZoneNav } from './components/ZoneNav'
 import { useScrollMouse } from './hooks/useScrollMouse'
 import { CARD_COUNT } from './data/cards'
 import { SKILLS_ZONE_VH, GALLERY_BUFFER_VP, CONTACTS_ZONE_VH } from './components/Scene/CameraRig'
@@ -16,6 +17,8 @@ export function App() {
       transition: 'background-color 0.7s',
     }}>
       <Scene scrollRef={scrollRef} mouseRef={mouseRef} />
+
+      <ZoneNav bgFull={bgFull} />
 
       <div className="relative z-10 pointer-events-none">
         {/* Zone 0: Landing */}
