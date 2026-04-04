@@ -24,14 +24,20 @@ function getLandmarksPx(): number[] {
 function getCurrentIndex(scrollY: number): number {
   const marks = getLandmarksPx()
   for (let i = marks.length - 1; i >= 0; i--) {
-    if (scrollY >= marks[i]) return i
+    if (scrollY >= marks[i] - 4) return i
   }
   return 0
 }
 
 const LANDMARK_COUNT = getLandmarkVPs().length
 
+let rafId: number | null = null
+
 function slowScrollTo(target: number) {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId)
+    rafId = null
+  }
   const start = window.scrollY
   const distance = target - start
   const duration = 2200
@@ -41,9 +47,13 @@ function slowScrollTo(target: number) {
     // ease in-out quart
     const ease = p < 0.5 ? 8 * p ** 4 : 1 - (-2 * p + 2) ** 4 / 2
     window.scrollTo(0, start + distance * ease)
-    if (p < 1) requestAnimationFrame(step)
+    if (p < 1) {
+      rafId = requestAnimationFrame(step)
+    } else {
+      rafId = null
+    }
   }
-  requestAnimationFrame(step)
+  rafId = requestAnimationFrame(step)
 }
 
 function BlobBtn({
@@ -118,7 +128,7 @@ export function ZoneNav({ bgFull }: { bgFull: boolean }) {
     }
   }, [])
 
-  const goTo = (i: number) => slowScrollTo(getLandmarksPx()[i])
+  const goTo = (i: number) => slowScrollTo(getLandmarksPx()[i] + 4)
 
   const fillColor  = bgFull ? '#030712' : '#d4cdc4'
   const arrowColor = bgFull ? '#d4cdc4' : '#030712'

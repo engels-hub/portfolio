@@ -1,7 +1,7 @@
 "use client";
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { Suspense, useRef } from 'react'
-import { Environment } from '@react-three/drei'
+import { Environment, useProgress } from '@react-three/drei'
 import { CameraRig } from './CameraRig'
 import { Cube } from '../../scenes/Landing/Cube'
 import { Blob } from '../Blob'
@@ -10,12 +10,27 @@ import { SkillTree } from '../../scenes/Skills/SkillTree'
 import { Contacts } from '../../scenes/Contacts/Contacts'
 import { ErrorBoundary } from '../ErrorBoundary'
 
+function OnLoad({ onReady }: { onReady: () => void }) {
+  const { active } = useProgress()
+  const called = useRef(false)
+
+  useFrame(() => {
+    if (!active && !called.current) {
+      called.current = true
+      onReady()
+    }
+  })
+
+  return null
+}
+
 interface SceneProps {
   scrollRef: { current: number }
   mouseRef: { current: { x: number; y: number } }
+  onReady: () => void
 }
 
-export function Scene({ scrollRef, mouseRef }: SceneProps) {
+export function Scene({ scrollRef, mouseRef, onReady }: SceneProps) {
   const speedRef = useRef(0)
 
   return (
@@ -33,6 +48,7 @@ export function Scene({ scrollRef, mouseRef }: SceneProps) {
             <Gallery scrollRef={scrollRef} />
             <SkillTree scrollRef={scrollRef} />
             <Contacts scrollRef={scrollRef} />
+            <OnLoad onReady={onReady} />
           </Suspense>
         </ErrorBoundary>
       </Canvas>
