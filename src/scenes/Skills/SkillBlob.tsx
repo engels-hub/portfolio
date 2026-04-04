@@ -38,7 +38,7 @@ export function SkillBlob({ position, label, color, level, fadeRef }: SkillBlobP
   }, [position])
 
   useFrame(({ clock }) => {
-    if (!meshRef.current) return
+    if (!meshRef.current || fadeRef.current === 0) return
     if (labelRef.current) labelRef.current.style.opacity = String(fadeRef.current)
     const t = clock.getElapsedTime()
     const amp = baseRadius * 0.28   // wobble proportional to size

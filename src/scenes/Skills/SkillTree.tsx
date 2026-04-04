@@ -1,14 +1,14 @@
 "use client";
-import { useRef, useMemo, useEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { Html } from '@react-three/drei'
-import { SKILL_NODES, SKILL_EDGES, SKILL_GROUP_TOUR } from '../../data/skills'
+import { SKILL_NODES, SKILL_GROUP_TOUR } from '../../data/skills'
 import { CARD_COUNT } from '../../data/cards'
 import { GALLERY_BUFFER_VP } from '../../components/Scene/CameraRig'
 import { scrollProgress } from '../../utils/scrollProgress'
 import { SkillBlob } from './SkillBlob'
-import { SkillEdge } from './SkillEdge'
+import { InstancedSkillEdges } from './InstancedSkillEdges'
 
 interface SkillTreeProps {
   scrollRef: { current: number }
@@ -47,11 +47,6 @@ export function SkillTree({ scrollRef }: SkillTreeProps) {
     }
   })
 
-  const nodeById = useMemo(
-    () => Object.fromEntries(SKILL_NODES.map(n => [n.id, n])),
-    []
-  )
-
   return (
     <group ref={groupRef}>
       {SKILL_NODES.map(node => (
@@ -85,16 +80,7 @@ export function SkillTree({ scrollRef }: SkillTreeProps) {
           </Html>
         </group>
       ))}
-      {SKILL_EDGES.filter(e => nodeById[e.from] && nodeById[e.to]).map((edge) => (
-        <SkillEdge
-          key={`${edge.from}-${edge.to}`}
-          from={nodeById[edge.from].position}
-          to={nodeById[edge.to].position}
-          color={edge.color}
-          opacity={edge.bridge ? 0.2 : 0.75}
-          zOffset={edge.bridge ? -0.1 : 0}
-        />
-      ))}
+      <InstancedSkillEdges fadeRef={fadeRef} />
     </group>
   )
 }
