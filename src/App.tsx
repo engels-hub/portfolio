@@ -24,7 +24,7 @@ export function App() {
         {/* Zone 0: Landing */}
         <section className="h-screen flex flex-col items-center justify-start pt-16" style={{ mixBlendMode: 'difference', color: 'white' }}>
           <h1 className="font-spacemono-bold-italic text-7xl">Hi!</h1>
-          <p className="font-quicksand text-xl">Scroll down - I'll show you around...</p>
+          <p className="font-quicksand text-xl">Scroll down or press button...</p>
         </section>
 
         {/* Zone 1: Transition spacer */}
