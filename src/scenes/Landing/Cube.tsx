@@ -15,6 +15,7 @@ import {
   CUBE_DRAG_SENSITIVITY,
   CUBE_VELOCITY_DECAY,
   GALLERY_BUFFER_VP,
+  MOBILE_BREAKPOINT,
 } from '../../config/constants'
 
 interface CubeProps {
@@ -62,7 +63,8 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
   const mode = useRef<'landing' | 'gallery' | 'skills'>('landing')
   const baseRotation = useRef({ x: 0, y: 0 })
   const _screenPos = useMemo(() => new Vector3(), [])
-  const vhRef = useRef(window.innerHeight)
+  const vhRef = useRef(0)
+  const isMobileRef = useRef(false)
 
   function giveImpulse() {
     if (mode.current !== 'landing') return
@@ -115,7 +117,11 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
       if (mode.current === 'landing') scheduleImpulse()
     }
 
-    const onResize = () => { vhRef.current = window.innerHeight }
+    const onResize = () => {
+      vhRef.current = window.innerHeight
+      isMobileRef.current = window.innerWidth < MOBILE_BREAKPOINT
+    }
+    onResize()
     window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerup', onPointerUp)
     window.addEventListener('resize', onResize)
@@ -132,6 +138,7 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
     if (!wrapperRef.current) return
 
     const vh = vhRef.current
+    if (!vh) return
     const t1 = scrollProgress(scrollRef.current, 1, 1, vh)
     const t3 = scrollProgress(scrollRef.current, 2 + CARD_COUNT + GALLERY_BUFFER_VP, 1, vh)
 
@@ -206,10 +213,10 @@ export function Cube({ speedRef, scrollRef, mouseRef }: CubeProps) {
   return (
     <group
       ref={wrapperRef}
-      onPointerEnter={() => { if (mode.current === 'landing') gl.domElement.style.cursor = 'grab' }}
+      onPointerEnter={() => { if (mode.current === 'landing' && !isMobileRef.current) gl.domElement.style.cursor = 'grab' }}
       onPointerLeave={() => { if (!isDragging.current) gl.domElement.style.cursor = 'auto' }}
       onPointerDown={(e: { stopPropagation: () => void; clientX: number; clientY: number }) => {
-        if (mode.current !== 'landing') return
+        if (mode.current !== 'landing' || isMobileRef.current) return
         e.stopPropagation()
         isDragging.current = true
         velX.current = 0

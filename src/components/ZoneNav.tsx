@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { CARD_COUNT } from '../data/cards'
 import { GALLERY_BUFFER_VP, CONTACTS_START_VP, CONTACTS_ZONE_VH } from './Scene/CameraRig'
 import { SKILL_GROUP_TOUR } from '../data/skills'
-import { SCROLL_PER_STOP } from '../config/constants'
+import { SCROLL_PER_STOP, MOBILE_BREAKPOINT } from '../config/constants'
 
 function getLandmarkVPs(): number[] {
   const tourStart = 3 + CARD_COUNT + GALLERY_BUFFER_VP
@@ -103,12 +103,19 @@ function BlobBtn({
 
 export function ZoneNav({ bgFull }: { bgFull: boolean }) {
   const [idx, setIdx] = useState(0)
+  const [isSmall, setIsSmall] = useState(false)
 
   useEffect(() => {
     const update = () => setIdx(getCurrentIndex(window.scrollY))
+    const onResize = () => setIsSmall(window.innerWidth < MOBILE_BREAKPOINT)
     window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', onResize)
     update()
-    return () => window.removeEventListener('scroll', update)
+    onResize()
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', onResize)
+    }
   }, [])
 
   const goTo = (i: number) => slowScrollTo(getLandmarksPx()[i])
@@ -119,7 +126,18 @@ export function ZoneNav({ bgFull }: { bgFull: boolean }) {
   return (
     <div
       className="zone-nav-float"
-      style={{
+      style={isSmall ? {
+        position: 'fixed',
+        bottom: 20,
+        left: '50%',
+        transform: 'translateX(-50%)',
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 16,
+        zIndex: 50,
+        pointerEvents: 'auto',
+      } : {
         position: 'fixed',
         right: 20,
         top: '50%',

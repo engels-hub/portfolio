@@ -20,11 +20,12 @@ export function SkillTree({ scrollRef }: SkillTreeProps) {
   const groupRef    = useRef<Group>(null)
   const fadeRef     = useRef(0)
   const titleRefs   = useRef<(HTMLSpanElement | null)[]>([])
-  const vhRef       = useRef(window.innerHeight)
+  const vhRef       = useRef(0)
   const lastOpacity = useRef(-1)
 
   useEffect(() => {
     const onResize = () => { vhRef.current = window.innerHeight }
+    onResize()
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
@@ -32,6 +33,7 @@ export function SkillTree({ scrollRef }: SkillTreeProps) {
   useFrame(() => {
     if (!groupRef.current) return
     const vh = vhRef.current
+    if (!vh) return
     const t3 = scrollProgress(scrollRef.current, GALLERY_VIEWPORTS, 1, vh)
 
     const slideProgress = Math.min(Math.max((t3 - 0.3) / 0.7, 0), 1)

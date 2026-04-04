@@ -39,11 +39,12 @@ function slotOffsets(small: boolean): [number, number, number][] {
 export function Contacts({ scrollRef }: ContactsProps) {
   const groupRef  = useRef<Group>(null)
   const slotRefs  = useRef<(Group | null)[]>([null, null, null, null, null])
-  const offsetsRef = useRef(slotOffsets(window.innerWidth < SMALL_BP))
+  const offsetsRef = useRef(slotOffsets(false))
   const { fadeRef } = useContactsScroll(scrollRef)
 
   useEffect(() => {
     const onResize = () => { offsetsRef.current = slotOffsets(window.innerWidth < SMALL_BP) }
+    onResize()
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])

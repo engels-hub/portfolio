@@ -58,20 +58,22 @@ interface CameraRigProps {
 export function CameraRig({ scrollRef, mouseRef }: CameraRigProps) {
   // Smooth look-at target (separate from camera.position which damp3 handles)
   const lookAt = useRef(new Vector3(0, 0, 0))
-  const vhRef = useRef(window.innerHeight)
-  const isMobileRef = useRef(window.innerWidth < MOBILE_BREAKPOINT)
+  const vhRef = useRef(0)
+  const isMobileRef = useRef(false)
 
   useEffect(() => {
     const onResize = () => {
       vhRef.current = window.innerHeight
       isMobileRef.current = window.innerWidth < MOBILE_BREAKPOINT
     }
+    onResize()
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
   useFrame((state, delta) => {
     const vh = vhRef.current
+    if (!vh) return
     const t1 = scrollProgress(scrollRef.current, 1, 1, vh)
     // t3: 0→1 while skills zone transitions in (1 viewport)
     const t3 = scrollProgress(scrollRef.current, 2 + CARD_COUNT + GALLERY_BUFFER_VP, 1, vh)

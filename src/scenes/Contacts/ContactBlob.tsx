@@ -35,8 +35,8 @@ export function ContactBlob({ contact, fadeRef }: ContactBlobProps) {
           aria-label={contact.label}
           style={{
             display: 'block',
-            width: '160px',
-            height: '160px',
+            width: '500px',
+            height: '500px',
             opacity: 0,
             cursor: 'pointer',
             pointerEvents: 'auto',

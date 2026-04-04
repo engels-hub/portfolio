@@ -14,10 +14,11 @@ interface GalleryProps {
 export function Gallery({ scrollRef }: GalleryProps) {
   const groupRef = useRef<Group>(null)
   const streamRef = useRef<Group>(null)
-  const vhRef = useRef(window.innerHeight)
+  const vhRef = useRef(0)
 
   useEffect(() => {
     const onResize = () => { vhRef.current = window.innerHeight }
+    onResize()
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
@@ -25,6 +26,7 @@ export function Gallery({ scrollRef }: GalleryProps) {
   useFrame(() => {
     if (!groupRef.current || !streamRef.current) return
     const vh = vhRef.current
+    if (!vh) return
     const t1 = scrollProgress(scrollRef.current, 1, 1, vh)
     const t2 = scrollProgress(scrollRef.current, 2, CARD_COUNT, vh)
     // Skills transition progress — gallery exits as this rises (no buffer: intentionally starts before skills appear)
