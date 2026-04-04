@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:wght@300..700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-spacemono: "Space Mono", monospace;
+  --font-quicksand: "Quicksand", sans-serif;
+
+}
+
+@utility font-spacemono-bold {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+}
+
+@utility font-spacemono-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 400;
+  font-style: italic;
+}
+
+@utility font-spacemono-bold-italic {
+  font-family: "Space Mono", monospace;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.app{
+  width: 100%;
+
+}
+
+#canvas-container{
+  width: 100%;
+  max-height: 600px;
+  height: 300px;
+  cursor: grab; 
+}
