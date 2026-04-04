@@ -1,4 +1,5 @@
-# bun-react-template
+[![NO AI](https://raw.githubusercontent.com/nuxy/no-ai-badge/master/badge.svg)](https://github.com/nuxy/no-ai-badge)
+# AP Portfolio page.
 
 To install dependencies:
 
