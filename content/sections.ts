@@ -150,6 +150,7 @@ export const sections: Section[] = [
       { label: 'artjompapsh2003@gmail.com', href: 'mailto:artjompapsh2003@gmail.com' },
       { label: 'github.com/engels-hub', href: 'https://github.com/engels-hub' },
       { label: 'linkedin.com/in/artjoms-papšs/', href: 'https://www.linkedin.com/in/artjoms-pap%C5%A1s/' },
+      { label: 'Privacy', href: 'https://apapss.id.lv/privacy' },
     ],
   },
 ];
